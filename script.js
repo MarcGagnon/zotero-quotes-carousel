@@ -1,10 +1,14 @@
 (function () {
 
-  const rqBaseURL = "https://api.zotero.org/users/[USER_ID]";
+  const USER_ID = "YOUR_USER_ID";  // Utilisateur Zotero (numérique, pas le nom d'utilisateur, voir Settings)
+  const TAG = "YOUR_SOURCE_TAG";   // Tag source des citations
+  const LIMIT = YOUR_LIMIT;        // Nombre maximum de citations à charger
+
+  const rqBaseURL = `https://api.zotero.org/users/${USER_ID}`;
 
   const rqApiURL =
     rqBaseURL +
-    "/items?itemType=note&tag=[YOUR_TARGET_TAG]&limit=[YOUR_LIMIT]&format=json&v=3";
+    `/items?itemType=note&tag=${TAG}&limit=${LIMIT}&format=json&v=3`;
 
   const rqRefreshInterval = 7000;
 
@@ -140,7 +144,7 @@
       const rqResponse = await fetch(rqApiURL);
 
       if (!rqResponse.ok) {
-        throw new Error("Zotero API : " + rqResponse.status);
+        throw new Error("Zotero API: " + rqResponse.status);
       }
 
       const rqNotes = await rqResponse.json();
@@ -215,7 +219,7 @@
       rqQuotes = rqResults.filter(Boolean);
 
       if (!rqQuotes.length) {
-        console.warn("Zotero : No quotations found.");
+        console.warn("Zotero: No quotations found.");
         return;
       }
 
@@ -244,7 +248,7 @@
 
     } catch (rqError) {
 
-      console.error("Zotero citations error :", rqError);
+      console.error("Zotero citations error:", rqError);
 
     }
   }
@@ -400,5 +404,7 @@
   } else {
 
     rqInit();
+
   }
+
 })();

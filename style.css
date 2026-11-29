@@ -1,0 +1,49 @@
+#citations {
+  width: 75%;
+  position: relative;
+  display: grid;
+  overflow: hidden;
+}
+
+#citations .citation-slide {
+  display: block;
+  width: 100%;
+  grid-area: 1 / 1;
+  position: relative;
+}
+
+/* Incoming quotation */
+#citations .citation-in {
+  z-index: 2;
+  animation: citationEnter 750ms ease-out 650ms both;
+}
+
+/* Outgoing quotation */
+#citations .citation-out {
+  z-index: 1;
+  animation: citationExit 650ms cubic-bezier(0.65, 0, 1, 0.45) both;
+}
+
+@keyframes citationEnter {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes citationExit {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
